@@ -49,6 +49,9 @@ Route::prefix('/account')->middleware(AccountSubject::class)->group(function () 
     Route::put('/dashboard-layout', [Client\DashboardLayoutController::class, 'update']);
 });
 
+// Wings TLS certificate expiry alerts for the dashboard (only user #1 receives data).
+Route::get('/node-certificates/alerts', [Client\NodeCertificateAlertController::class, 'index']);
+
 Route::prefix('/plugin-updates/rules')->group(function () {
     Route::get('/', [Client\PluginUpdateRuleController::class, 'index']);
     Route::post('/', [Client\PluginUpdateRuleController::class, 'store']);

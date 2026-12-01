@@ -23,6 +23,7 @@ import loadDirectory from '@/api/server/files/loadDirectory';
 import { findPluginVersionConflicts } from '@/lib/pluginVersionConflicts';
 import { Alert } from '@/components/elements/alert';
 import Button from '@/components/elements/Button';
+import NodeCertificateAlerts from '@/components/dashboard/NodeCertificateAlerts';
 
 const PLUGIN_CONFLICT_CHECK_CONCURRENCY = 3;
 
@@ -141,6 +142,8 @@ export default () => {
                     />
                 </div>
             )}
+
+            <NodeCertificateAlerts />
 
             {!isLoading && servers && pluginVersionConflictServers.length > 0 && (
                 <PluginConflictScrollMarkers

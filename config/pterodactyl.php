@@ -137,6 +137,9 @@ return [
         // SSH settings used to read the real disk size of each node's machine (df).
         'ssh_user' => env('NODE_MONITOR_SSH_USER', 'root'),
         'ssh_timeout' => (int) env('NODE_MONITOR_SSH_TIMEOUT', 10),
+
+        // Days before a node's Wings TLS certificate expires at which user #1 gets a dashboard alert.
+        'certificate_alert_days' => (int) env('NODE_MONITOR_CERT_ALERT_DAYS', 7),
     ],
 
     'file_search' => [
